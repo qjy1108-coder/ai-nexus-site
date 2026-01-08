@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nexus - 排行榜</title>
+    <link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ranking.css">
+</head>
+<script src="script.js"></script>
+<div id="uploadModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        
+        <h2>🚀 分享你的发现</h2>
+        <p class="modal-desc">提交优质的 AI 工具或提示词，让更多人看到。</p>
+        
+        <form id="uploadForm">
+            <div class="form-group">
+                <label>工具/提示词名称</label>
+                <input type="text" placeholder="例如：Midjourney V6 赛博朋克..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>分类</label>
+                <select>
+                    <option>🎨 图像生成</option>
+                    <option>📝 文本写作</option>
+                    <option>💻 编程辅助</option>
+                    <option>🎬 音视频处理</option>
+                    <option>✨ 其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>链接 URL</label>
+                <input type="url" placeholder="https://..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>推荐理由 / 提示词内容</label>
+                <textarea rows="4" placeholder="这就厉害在..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-glow" style="width: 100%; margin-top: 1rem;">立即提交</button>
+        </form>
+    </div>
+</div>
+<body>
+<div class="star-field">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">AI NEXUS</div>
+        <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+     <ul class="nav-links nav-menu">
+    <ul class="nav-links nav-menu">
+    <li><a href="index.html">首页 (工具集)</a></li>
+    <li><a href="prompts.html">指令库</a></li>
+    <li><a href="ranking.html">排行榜</a></li>
+    
+   <li><a href="#" class="btn-primary js-open-modal">上传灵感</a></li>
+</ul>
+    </nav>
+
+    <header class="ranking-header">
+    <div class="ranking-title-box">
+        <div class="glitch-line"></div> <h1>全网 AI 热度榜 <span class="live-dot"></span></h1>
+        <p>TRACKING THE FUTURE OF AI TOOLS</p>
+    </div>
+    
+    <div class="ranking-stats">
+        <div class="stat-item">
+            <span class="stat-num">1000+</span>
+            <span class="stat-label">收录工具</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">24h</span>
+            <span class="stat-label">实时更新</span>
+        </div>
+    </div>
+</header>
+
+    <section class="container" style="padding-top: 6rem; padding-bottom: 2rem;">
+    <div class="section-title" style="margin: 0; text-align: left;">
+        <h2>AI 工具风向标</h2>
+        <p>基于全网热度与用户评价的权威排行。</p>
+    </div>
+</section>
+
+<div class="ranking-container container">
+    
+   <aside class="ranking-sidebar">
+    <ul class="sidebar-menu">
+        <li><a href="#" class="active" data-category="all">🔥 总热度榜</a></li>
+        <li><a href="#" data-category="drawing">🎨 绘画与设计</a></li>
+        <li><a href="#" data-category="writing">📝 写作与办公</a></li>
+        <li><a href="#" data-category="video">🎬 视频与音频</a></li>
+        <li><a href="#" data-category="coding">💻 编程助手</a></li>
+    </ul>
+</aside>
+    
+   <main class="ranking-content" id="ranking-display-area">
+    </main>
+
+      <
+</div>
+    <footer>
+       <section class="cta-mini">
+    <div class="cta-mini-content">
+        <div class="text-group">
+            <h3>发现数据有误或遗漏？</h3>
+            <p>我们需要你的帮助来维护榜单的权威性。</p>
+        </div>
+        <a href="#" class="btn-outline js-open-modal">提交反馈</a>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>AI NEXUS</h3>
+            <p>订阅我们的周刊，获取每周精选 AI 工具情报。</p>
+            <div class="footer-subscribe">
+                <input type="email" placeholder="你的邮箱地址...">
+                <button>订阅</button>
+            </div>
+        </div>
+        <div class="footer-links-group">
+            <div class="link-column">
+                <h4>产品</h4>
+                <a href="index.html">工具集</a>
+                <a href="prompts.html">指令库</a>
+                <a href="ranking.html">排行榜</a>
+            </div>
+            <div class="link-column">
+                <h4>资源</h4>
+                <a href="#">关于我们</a>
+                <a href="#">使用条款</a>
+            </div>
+            <div class="link-column">
+                <h4>社区</h4>
+                <a href="#">Discord</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 AI NEXUS. All rights reserved.</p>
+    </div>
+</footer>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    

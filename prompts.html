@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nexus - 指令库</title>
+    <link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="prompts.css">
+</head>
+<script src="script.js"></script>
+<div id="uploadModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        
+        <h2>🚀 分享你的发现</h2>
+        <p class="modal-desc">提交优质的 AI 工具或提示词，让更多人看到。</p>
+        
+        <form id="uploadForm">
+            <div class="form-group">
+                <label>工具/提示词名称</label>
+                <input type="text" placeholder="例如：Midjourney V6 赛博朋克..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>分类</label>
+                <select>
+                    <option>🎨 图像生成</option>
+                    <option>📝 文本写作</option>
+                    <option>💻 编程辅助</option>
+                    <option>🎬 音视频处理</option>
+                    <option>✨ 其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>链接 URL</label>
+                <input type="url" placeholder="https://..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>推荐理由 / 提示词内容</label>
+                <textarea rows="4" placeholder="这就厉害在..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-glow" style="width: 100%; margin-top: 1rem;">立即提交</button>
+        </form>
+    </div>
+</div>
+<body>
+<div class="star-field">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">AI NEXUS</div>
+        <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+      <ul class="nav-links nav-menu">
+    <li><a href="index.html">首页 (工具集)</a></li>
+    <li><a href="prompts.html">指令库</a></li>
+    <li><a href="ranking.html">排行榜</a></li>
+    
+    <li><a href="#" class="btn-primary js-open-modal">上传灵感</a></li>
+</ul>
+    </nav>
+
+   <header class="prompts-hero">
+    <div class="hero-center-content">
+        <div class="hero-badge">✨ AI PROMPTS LIBRARY</div>
+        <h1>寻找你的 <span class="highlight">灵感缪斯</span></h1>
+        <p>收录 5000+ 高质量 Midjourney & ChatGPT 提示词</p>
+        
+        <div class="search-container">
+            <input 
+    type="text" 
+    id="promptSearchInput" 
+    onkeyup="searchPrompts()" 
+    placeholder="输入关键词..." 
+    class="search-input"
+>
+            <button class="search-btn">🔍</button>
+        </div>
+        
+        <div class="hot-tags">
+            <span>热门搜索：</span>
+            <a href="#">3D头像</a>
+            <a href="#">UI界面</a>
+            <a href="#">水墨画</a>
+            <a href="#">样机生成</a>
+        </div>
+    </div>
+</header>
+
+   <section class="container" style="padding-top: 8rem;">
+    <div class="section-title">
+        <h2>灵感指令库</h2>
+        <p>复制即用，激发无限创作灵感。</p>
+    </div>
+
+    <div class="grid-container">
+        
+        <div class="card">
+            <div class="card-image" style="background-image: url('assets/prompt-bg-1.jpg');"></div>
+            <div class="card-body">
+                <span class="tag">Cyberpunk</span>
+                <h3>未来城市夜景</h3>
+                <p class="prompt-text">Neon lights, futuristic city, rainy night, reflections, high detail, cinematic shot...</p>
+                <div class="card-actions">
+                    <button class="copy-btn">复制指令</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+    <div class="card-image" style="background-image: url('https://via.placeholder.com/400x300/1F2833/66FCF1?text=Pop+Mart');"></div>
+    <div class="card-body">
+        <span class="tag">🧸 3D模型</span>
+        <h3>潮玩盲盒公仔</h3>
+        <p class="prompt-text">Pop Mart style, cute girl, chibi, 3d render, C4D, best quality, 8k, bright colors, soft lighting, blind box toy design --ar 3:4</p>
+        <div class="card-actions">
+            <button class="copy-btn" onclick="copyText(this)">复制指令</button>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-image" style="background-image: url('https://via.placeholder.com/400x300/1F2833/66FCF1?text=Anime');"></div>
+    <div class="card-body">
+        <span class="tag">🎬 动漫风格</span>
+        <h3>宫崎骏夏日</h3>
+        <p class="prompt-text">Studio Ghibli style, anime scenery, summer, blue sky and white clouds, lush green grass, a girl riding a bicycle, japanese countryside --ar 16:9</p>
+        <div class="card-actions">
+            <button class="copy-btn" onclick="copyText(this)">复制指令</button>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-image" style="background-image: url('https://via.placeholder.com/400x300/1F2833/66FCF1?text=Product');"></div>
+    <div class="card-body">
+        <span class="tag">📸 商业摄影</span>
+        <h3>高级香水大片</h3>
+        <p class="prompt-text">Luxury perfume bottle, floating in water, splashing water droplets, commercial photography, cinematic lighting, depth of field, 8k --ar 4:5</p>
+        <div class="card-actions">
+            <button class="copy-btn" onclick="copyText(this)">复制指令</button>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-image" style="background-image: url('https://via.placeholder.com/400x300/1F2833/66FCF1?text=Logo');"></div>
+    <div class="card-body">
+        <span class="tag">💠 Logo设计</span>
+        <h3>未来科技图标</h3>
+        <p class="prompt-text">Minimalist logo design for AI company, letter "A", gradient blue and purple, vector art, flat design, white background, golden ratio --no text</p>
+        <div class="card-actions">
+            <button class="copy-btn" onclick="copyText(this)">复制指令</button>
+        </div>
+    </div>
+</div>
+        <div class="card">
+    <div class="card-image" style="background-image: url('https://via.placeholder.com/400x300/1F2833/66FCF1?text=App+UI');"></div>
+    <div class="card-body">
+        <span class="tag">📱 UI设计</span>
+        <h3>极简社交 App 界面</h3>
+        <p class="prompt-text">Mobile app interface design, social media profile page, clean layout, minimalist style, rounded corners, soft shadows, blue and white color scheme, dribbble top ranking, high fidelity, ui/ux --ar 9:16</p>
+        <div class="card-actions">
+            <button class="copy-btn" onclick="copyText(this)">复制指令</button>
+        </div>
+    </div>
+</div>
+
+    </div>
+</section>
+
+    <footer>
+        <section class="cta-mini">
+    <div class="cta-mini-content">
+        <div class="text-group">
+            <h3>你有更好的提示词？</h3>
+            <p>分享你的创意，帮助更多人激发灵感。</p>
+        </div>
+        <a href="#" class="btn-outline js-open-modal">分享提示词</a>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>AI NEXUS</h3>
+            <p>订阅我们的周刊，获取每周精选 AI 工具情报。</p>
+            <div class="footer-subscribe">
+                <input type="email" placeholder="你的邮箱地址...">
+                <button>订阅</button>
+            </div>
+        </div>
+        <div class="footer-links-group">
+            <div class="link-column">
+                <h4>产品</h4>
+                <a href="index.html">工具集</a>
+                <a href="prompts.html">指令库</a>
+                <a href="ranking.html">排行榜</a>
+            </div>
+            <div class="link-column">
+                <h4>资源</h4>
+                <a href="#">关于我们</a>
+                <a href="#">使用条款</a>
+            </div>
+            <div class="link-column">
+                <h4>社区</h4>
+                <a href="#">Discord</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 AI NEXUS. All rights reserved.</p>
+    </div>
+</footer>
+    </footer>
+
+   <script src="script.js"></script>
+</body>
+</html>

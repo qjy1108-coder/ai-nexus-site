@@ -1,0 +1,120 @@
+/* ===========================
+   NEW: 首页搜索条样式
+   =========================== */
+
+.search-section {
+    margin-top: -3rem; /* 【关键】让它稍微往上提，盖住一点 Hero 区域，制造悬浮感 */
+    position: relative;
+    z-index: 10; /* 保证在最上层 */
+    margin-bottom: 4rem;
+}
+
+.search-box-wrapper {
+    background: rgba(31, 40, 51, 0.8); /* 深色半透明背景 */
+    backdrop-filter: blur(12px); /* 毛玻璃模糊效果 */
+    border: 1px solid rgba(102, 252, 241, 0.3); /* 淡淡的荧光边框 */
+    border-radius: 12px;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5); /* 阴影让它浮起来 */
+    transition: all 0.3s ease;
+    max-width: 800px;
+    margin: 0 auto; /* 居中 */
+}
+
+/* 鼠标放上去或是点击输入时，边框变亮 */
+.search-box-wrapper:focus-within {
+    border-color: #66FCF1;
+    box-shadow: 0 0 20px rgba(102, 252, 241, 0.2);
+    transform: translateY(-2px);
+}
+
+.search-icon {
+    font-size: 1.2rem;
+    margin-right: 1rem;
+    opacity: 0.7;
+}
+
+.search-box-wrapper input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-size: 1.1rem;
+    width: 100%;
+    font-family: inherit;
+}
+
+.search-box-wrapper input::placeholder {
+    color: #6C757D;
+}
+/* ===========================
+   index.css - 首页专用样式
+   =========================== */
+
+/* Hero 区域 */
+.hero-section { display: flex; align-items: center; justify-content: space-between; min-height: 80vh; padding: 4rem 0; width: 90%; max-width: 1200px; margin: 0 auto; }
+.hero-content { flex: 1; padding-right: 2rem; }
+.hero-content h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+.highlight { color: #66FCF1; text-shadow: 0 0 10px rgba(102, 252, 241, 0.3); }
+.hero-content p { font-size: 1.25rem; color: #B0B0B0; max-width: 600px; margin-bottom: 2.5rem; }
+.hero-image { flex: 1; display: flex; justify-content: flex-end; }
+.hero-image img { max-width: 100%; height: auto; animation: float 6s ease-in-out infinite; }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+.hero-btns { display: flex; gap: 1rem; }
+
+/* 全新工具卡片样式 (.tool-card) */
+.tool-card { background-color: #1F2833; border-radius: 12px; padding: 1.5rem; border: 1px solid #2C3038; transition: all 0.3s ease; display: flex; flex-direction: column; gap: 1rem; }
+.tool-card:hover { transform: translateY(-5px); border-color: #66FCF1; box-shadow: 0 5px 15px rgba(102, 252, 241, 0.1); }
+.card-header { display: flex; align-items: center; gap: 1rem; }
+.tool-logo { width: 48px; height: 48px; border-radius: 8px; background-color: #000; object-fit: cover; }
+.tool-name { font-size: 1.2rem; font-weight: 700; color: #E8E8E8; }
+.tool-desc { font-size: 0.95rem; color: #B0B0B0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex-grow: 1; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.category-tag { font-size: 0.85rem; color: #66FCF1; background-color: rgba(102, 252, 241, 0.1); padding: 0.3rem 0.8rem; border-radius: 20px; }
+
+
+/* 图片容器：相对定位，作为基准 */
+.hero-image-wrapper {
+    position: relative;
+    display: inline-block; /* 或者根据你的布局需要调整 */
+    z-index: 1;
+    max-width: 500px; /* 你可以改这个数字，比如 400px 或 600px */
+    width: 100%;      /* 保证在手机上不会超过屏幕 */
+}
+
+/* 主图：加上之前的浮动动画 */
+.main-img {
+    position: relative;
+    z-index: 2; /* 保证图片在光晕上面 */
+    animation: float 6s ease-in-out infinite;
+    border-radius: 12px; /* 如果图片是方的，可以加点圆角 */
+}
+
+/* 发光背景层 */
+.glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* 让光晕比图片大一圈 */
+    width: 120%;
+    height: 120%;
+    /* 居中定位 */
+    transform: translate(-50%, -50%);
+    
+    /* 核心科技：径向渐变 + 高斯模糊 */
+    background: radial-gradient(circle, rgba(102, 252, 241, 0.4) 0%, rgba(102, 252, 241, 0) 70%);
+    filter: blur(40px); /* 模糊度越大，光越柔和 */
+    z-index: 1; /* 在图片下面 */
+    opacity: 0.7; /* 不需要太亮，隐隐约约最好 */
+    
+    /* 让光晕也跟着缓慢呼吸变化 */
+    animation: pulse-glow 8s ease-in-out infinite alternate;
+}
+
+/* 光晕呼吸动画 */
+@keyframes pulse-glow {
+    0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}

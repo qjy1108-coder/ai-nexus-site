@@ -1,0 +1,201 @@
+/* ===========================
+   ranking.css - 头部专用样式
+   =========================== */
+
+/* 1. 头部布局：左右分布 */
+.ranking-header {
+    padding: 8rem 0 3rem; /* 留出顶部空间 */
+    width: 90%;
+    max-width: 1200px; /* 和下面的内容对齐 */
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* 底部对齐 */
+    border-bottom: 1px solid rgba(102, 252, 241, 0.2); /* 底部加一条发光的分割线 */
+    margin-bottom: 3rem; /* 和下面拉开距离 */
+}
+
+/* 2. 左侧标题区 */
+.ranking-title-box h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ranking-title-box p {
+    font-family: monospace; /* 等宽字体，像代码 */
+    color: #66FCF1;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* 那个绿色的呼吸红点 (Live Dot) */
+.live-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #66FCF1;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px #66FCF1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 3. 右侧数据概览 */
+.ranking-stats {
+    display: flex;
+    gap: 3rem;
+    padding-bottom: 10px; /* 微调位置 */
+}
+
+.stat-item {
+    text-align: right;
+}
+
+.stat-num {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #E8E8E8;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #6C757D;
+    text-transform: uppercase;
+}
+
+/* 手机端适配：如果是手机，变成上下排列 */
+@media (max-width: 768px) {
+    .ranking-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+    .ranking-stats {
+        width: 100%;
+        justify-content: space-between;
+    }
+}/* ===========================
+   ranking.css - 排行榜页专用样式
+   =========================== */
+
+/* 双栏布局 */
+.ranking-container { display: flex; gap: 3rem; padding-bottom: 4rem; align-items: flex-start; }
+.ranking-sidebar { width: 250px; flex-shrink: 0; position: sticky; top: 6rem; background-color: #1F2833; padding: 1.5rem; border-radius: 12px; border: 1px solid #2C3038; }
+.sidebar-menu { list-style: none; }
+.sidebar-menu li { margin-bottom: 0.5rem; }
+.sidebar-menu a { text-decoration: none; color: #B0B0B0; display: block; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 500; transition: all 0.3s ease; }
+.sidebar-menu a:hover, .sidebar-menu a.active { background-color: rgba(102, 252, 241, 0.1); color: #66FCF1; }
+.ranking-content { flex-grow: 1; }
+.ranking-list-block { background-color: #1F2833; padding: 2rem; border-radius: 16px; border: 1px solid #2C3038; }
+.ranking-list-block h3 { margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+/* 排行榜单项样式 */
+.styled-ranking-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.ranking-item { display: flex; align-items: center; background-color: rgba(31, 40, 51, 0.6); padding: 1rem 1.5rem; border-radius: 12px; border: 1px solid transparent; transition: all 0.3s ease; }
+.ranking-item:hover { background-color: rgba(31, 40, 51, 1); border-color: #66FCF1; transform: translateX(5px); }
+.ranking-item.top-rank { background-color: rgba(44, 48, 56, 0.8); padding: 1.2rem 1.5rem; }
+.rank-num { font-size: 1.5rem; font-weight: 800; width: 50px; color: #6C757D; }
+.rank-num.gold { color: #FFD700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+.rank-num.silver { color: #C0C0C0; text-shadow: 0 0 10px rgba(192, 192, 192, 0.3); }
+.rank-num.bronze { color: #CD7F32; text-shadow: 0 0 10px rgba(205, 127, 50, 0.3); }
+.rank-tool-info { flex-grow: 1; display: flex; align-items: center; gap: 1rem; }
+.rank-logo { width: 40px; height: 40px; border-radius: 8px; }
+.rank-tool-info h4 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.rank-score { font-family: monospace; font-weight: 700; color: #66FCF1; font-size: 1.1rem; }
+
+
+/* ===========================
+   排行榜列表专用样式 (List View)
+   =========================== */
+
+/* 1. 列表容器：去掉不需要的顶部间距 */
+.ranking-list-block {
+    margin-top: 0 !important; 
+    padding: 0;
+    background: transparent; /* 确保背景干净 */
+}
+
+/* 2. 每一行卡片：横向排列，垂直居中 */
+.ranking-item {
+    display: flex;
+    align-items: center;       /* 垂直居中 */
+    justify-content: flex-start; 
+    padding: 1rem 1.5rem;      /* 内边距 */
+    margin-bottom: 8px;        /* 行与行的间距 */
+    background: rgba(31, 40, 51, 0.4); /* 深色半透明背景 */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* 鼠标悬停时稍微亮一点 */
+.ranking-item:hover {
+    background: rgba(31, 40, 51, 0.8);
+    transform: translateX(5px); /* 微微向右动一下 */
+    border-color: rgba(102, 252, 241, 0.3);
+}
+
+/* 3. 左侧排名数字 */
+.rank-num {
+    width: 60px;  /* 固定宽度，保证数字对齐 */
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #454d55; /* 默认灰色，前三名会由 JS 覆盖颜色 */
+    text-align: left;
+}
+
+/* 前三名特有的颜色样式 (由 JS 添加类名) */
+.top-1 { color: #FFD700 !important; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); } /* 金 */
+.top-2 { color: #E0E0E0 !important; text-shadow: 0 0 10px rgba(224, 224, 224, 0.4); } /* 银 */
+.top-3 { color: #CD7F32 !important; text-shadow: 0 0 10px rgba(205, 127, 50, 0.4); } /* 铜 */
+
+/* 4. 中间：图标 + 名称 */
+.rank-tool-info {
+    flex: 1; /* 占据中间剩余空间 */
+    display: flex;
+    align-items: center;
+    gap: 15px; /* 图标和文字之间的距离 */
+}
+
+/* 【关键】限制图标大小，跟你的图9一样小巧 */
+.rank-logo-sm {
+    width: 36px; 
+    height: 36px;
+    border-radius: 6px;
+    object-fit: cover; /* 防止图片拉伸变形 */
+    background-color: #000; /* 图片加载不出来时的底色 */
+}
+
+.rank-tool-info h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 500;
+}
+
+/* 5. 右侧：热度分 */
+.rank-score {
+    color: #66FCF1;
+    font-weight: bold;
+    font-family: 'Courier New', monospace; /* 数字用等宽字体更有科技感 */
+    min-width: 60px;
+    text-align: right;
+}
+
+/* 手机端适配：稍微紧凑一点 */
+@media (max-width: 768px) {
+    .ranking-item { padding: 0.8rem; }
+    .rank-logo-sm { width: 30px; height: 30px; }
+    .rank-num { width: 40px; font-size: 1rem; }
+}

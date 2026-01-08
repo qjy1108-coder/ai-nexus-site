@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>AI Nexus - 首页</title>
+   <link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<script src="script.js"></script>
+<div id="uploadModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        
+        <h2>🚀 分享你的发现</h2>
+        <p class="modal-desc">提交优质的 AI 工具或提示词，让更多人看到。</p>
+        
+        <form id="uploadForm">
+            <div class="form-group">
+                <label>工具/提示词名称</label>
+                <input type="text" placeholder="例如：Midjourney V6 赛博朋克..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>分类</label>
+                <select>
+                    <option>🎨 图像生成</option>
+                    <option>📝 文本写作</option>
+                    <option>💻 编程辅助</option>
+                    <option>🎬 音视频处理</option>
+                    <option>✨ 其他</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>链接 URL</label>
+                <input type="url" placeholder="https://..." required>
+            </div>
+            
+            <div class="form-group">
+                <label>推荐理由 / 提示词内容</label>
+                <textarea rows="4" placeholder="这就厉害在..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-glow" style="width: 100%; margin-top: 1rem;">立即提交</button>
+        </form>
+    </div>
+</div>
+<body>
+<div class="star-field">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">AI NEXUS</div>
+        <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+       <ul class="nav-links nav-menu">
+    <li><a href="index.html">首页 (工具集)</a></li>
+    <li><a href="prompts.html">指令库</a></li>
+    <li><a href="ranking.html">排行榜</a></li>
+    
+    <li><a href="#" class="btn-primary js-open-modal">上传灵感</a></li>
+</ul>
+    </nav>
+
+    <header id="home" class="hero-section">
+    <div class="hero-content">
+        <h1>发现全球<br><span class="highlight">顶尖 AI 神器</span></h1>
+        <p>精选最新、最好用的 AI 工具，按功能分类，赋能你的创意工作流。</p>
+        <div class="hero-btns">
+    <a href="#tools" class="btn-glow">浏览全部工具</a>
+    
+    <a href="ranking.html" class="btn-outline">查看排行榜</a>
+</div>
+    </div>
+    <div class="hero-image-wrapper" style="max-width:50px;"
+    <div class="glow-effect"></div> 
+    <img src="assets/ai-robot2.png" alt="AI Illustration" class="main-img">
+</div>
+</header>
+<div class="search-section container">
+    <div class="search-box-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="toolSearchInput" placeholder="搜索 AI 工具，例如：Midjourney, 绘画, 写作..." onkeyup="searchTools()">
+    </div>
+</div>
+    <section id="prompts" class="container">
+        <div id="tools" class="section-title">
+    <h2>热门 AI 工具</h2>
+    <p>每日更新，发现下一款效率神器。</p>
+</div>
+
+<div class="grid-container">
+    
+    <div class="tool-card">
+        <div class="card-header">
+            <img src="assets/midjourney-logo.png" alt="MJ Logo" class="tool-logo">
+            <h3 class="tool-name">Midjourney</h3>
+        </div>
+        
+        <p class="tool-desc">目前效果最强的 AI使得图像生成工具，专注于艺术风格和高质量细节。</p>
+        
+        <div class="card-footer">
+            <span class="category-tag">🖼️ 图像生成</span>
+            <a href="https://www.midjourney.com" target="_blank" rel="noopener noreferrer" class="visit-btn">
+                访问官网 🔗
+            </a>
+        </div>
+    </div>
+    <div class="tool-card">
+    <div class="card-header">
+        <img src="assets/doubao.png" alt="Doubao Logo" class="tool-logo">
+        <span class="tool-name">豆包 (Doubao)</span>
+    </div>
+    <p class="tool-desc">
+        字节跳动出品的 AI 智能体。语音交互体验极佳，擅长英语口语陪练、创意写作和答疑解惑，是你的贴身数字助理。
+    </p>
+    <div class="card-footer">
+        <span class="category-tag">🧠 智能助手</span>
+        <a href="https://www.doubao.com/" target="_blank" class="visit-btn">访问官网 🔗</a>
+    </div>
+</div>
+
+<div class="tool-card">
+    <div class="card-header">
+        <img src="assets/deepseek.png" alt="DeepSeek Logo" class="tool-logo">
+        <span class="tool-name">DeepSeek</span>
+    </div>
+    <p class="tool-desc">
+        国产 AI 界的“开源黑马”。在编程代码生成和数学逻辑推理方面表现惊人，性能直逼 GPT-4，且 API 价格极具性价比。
+    </p>
+    <div class="card-footer">
+        <span class="category-tag">💻 编程与数学</span>
+        <a href="https://chat.deepseek.com/" target="_blank" class="visit-btn">访问官网 🔗</a>
+    </div>
+</div>
+    <div class="tool-card">
+    <div class="card-header">
+        <img src="assets/kimi.png" alt="Kimi Logo" class="tool-logo">
+        <span class="tool-name">Kimi 智能助手</span>
+    </div>
+    <p class="tool-desc">
+        目前国内最强长文本处理 AI，支持输入 20 万字。擅长读研报、分析长文档、整理会议纪要，学术科研神器。
+    </p>
+    <div class="card-footer">
+        <span class="category-tag">🧠 智能助手</span>
+        <a href="https://kimi.moonshot.cn/" target="_blank" class="visit-btn">访问官网 🔗</a>
+    </div>
+</div>
+
+<div class="tool-card">
+    <div class="card-header">
+        <img src="assets/liblib.png" alt="Liblib Logo" class="tool-logo">
+        <span class="tool-name">LiblibAI</span>
+    </div>
+    <p class="tool-desc">
+        中国最大的 AI 绘画模型分享社区。海量 Stable Diffusion 模型免费下载，支持在线生成，设计师和画师的灵感库。
+    </p>
+    <div class="card-footer">
+        <span class="category-tag">🎨 图像模型</span>
+        <a href="https://www.liblib.art/" target="_blank" class="visit-btn">访问官网 🔗</a>
+    </div>
+</div>
+
+<div class="tool-card">
+    <div class="card-header">
+        <img src="assets/tongyi.png" alt="Tongyi Logo" class="tool-logo">
+        <span class="tool-name">通义千问</span>
+    </div>
+    <p class="tool-desc">
+        阿里巴巴打造的超大规模预训练模型。不仅文笔好，还具备强大的逻辑推理能力，更支持图片理解和文档解析。
+    </p>
+    <div class="card-footer">
+        <span class="category-tag">📝 效率办公</span>
+        <a href="https://tongyi.aliyun.com/" target="_blank" class="visit-btn">访问官网 🔗</a>
+    </div>
+</div>
+
+<div class="tool-card">
+    <div class="card-header">
+        <img src="assets/codegeex.png" alt="CodeGeeX Logo" class="tool-logo">
+        <span class="tool-name">CodeGeeX</span>
+    </div>
+    <p class="tool-desc">
+        国产完全免费的 AI 编程插件，支持 VS Code 等主流 IDE。自动生成代码、解释代码、Debug，程序员必备插件。
+    </p>
+    <div class="card-footer">
+        <span class="category-tag">💻 编程辅助</span>
+        <a href="https://codegeex.cn/" target="_blank" class="visit-btn">访问官网 🔗</a>
+    </div>
+</div>
+
+</div>
+    </section>
+
+    <footer>
+       <section class="cta-section">
+    <div class="cta-background"></div>
+    
+    <div class="cta-content">
+        <h2>准备好释放 AI 的潜力了吗？</h2>
+        <p>立即加入 AI NEXUS，以最佳效率探索未来。</p>
+        <a href="ranking.html" class="btn-glow" style="padding: 1rem 3rem; font-size: 1.2rem;">开始探索</a>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>AI NEXUS</h3>
+            <p>订阅我们的周刊，获取每周精选 AI 工具情报。</p>
+            <div class="footer-subscribe">
+                <input type="email" placeholder="你的邮箱地址...">
+                <button>订阅</button>
+            </div>
+        </div>
+        
+        <div class="footer-links-group">
+            <div class="link-column">
+                <h4>产品</h4>
+                <a href="index.html">工具集</a>
+                <a href="prompts.html">指令库</a>
+                <a href="ranking.html">排行榜</a>
+            </div>
+            <div class="link-column">
+                <h4>资源</h4>
+                <a href="#">关于我们</a>
+                <a href="#">使用条款</a>
+                <a href="#">隐私政策</a>
+            </div>
+            <div class="link-column">
+                <h4>社区</h4>
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2026 AI NEXUS. All rights reserved. Design by You.</p>
+    </div>
+</footer>
+    </footer>
+
+   <script src="script.js"></script>
+</body>
+</html>
